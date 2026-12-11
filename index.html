@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IZIPRONOSTICS">
+  <title>IZIPRONOSTICS — Coupons, VIP, Gains & E-books</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #161618;
+      --border: #2a2a2e;
+      --accent: #facc15; /* Jaune vif */
+      --accent-dark: #eab308;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --green: #22c55e;
+      --red: #ef4444;
+      --whatsapp: #25d366;
+      --flooz: #0066cc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
+
+    /* Navigation */
+    header {
+      background: #000;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* BANNIÈRE PRINCIPALE AVEC PHOTOS TRANSPARENTES */
+    .hero-banner {
+      background: linear-gradient(180deg, #1f1b0d 0%, #0b0b0c 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px 35px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-png-group {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-png-main {
+      width: 240px;
+      height: auto;
+      object-fit: contain;
+      background: transparent;
+      filter: drop-shadow(0 12px 24px rgba(250, 204, 21, 0.25));
+      animation: flotter 3.5s ease-in-out infinite;
+    }
+    .hero-png-side {
+      width: 130px;
+      height: auto;
+      object-fit: contain;
+      background: transparent;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8));
+      animation: flotter 4.2s ease-in-out infinite reverse;
+    }
+    @keyframes flotter {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-banner h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 10px; }
+    .hero-banner h1 span { color: var(--accent); }
+    .hero-banner p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; font-size: 0.95rem; }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    /* BANDEAU BILAN & STATISTIQUES DE LA SEMAINE */
+    .stats-bar {
+      max-width: 1000px;
+      margin: -18px auto 25px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 900; color: var(--accent); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* Sections du corps */
+    section { max-width: 1000px; margin: 35px auto; padding: 0 15px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      text-transform: uppercase;
+      margin-bottom: 0;
+    }
+    section > .section-title {
+      margin-bottom: 20px;
+    }
+
+    /* BANDEAU PARTAGE VIRAL */
+    .share-banner {
+      margin-top: 18px;
+      background: rgba(37, 211, 102, 0.08);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .share-banner p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 0;
+    }
+    .share-banner span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    /* BANDEAU URGENCE & COMPTE À REBOURS */
+    .urgency-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .countdown-pill {
+      background: var(--red);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    /* Grille de cartes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.highlight { border: 2px solid var(--accent); }
+    .card.win-highlight { border: 2px solid var(--green); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge-free { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+    .badge-vip { background: rgba(250, 204, 21, 0.15); color: var(--accent); }
+    .badge-hot { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
+    /* Images cliquables (captures de tickets) */
+    .img-wrapper {
+      position: relative;
+      cursor: zoom-in;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      background: #222;
+      transition: transform 0.2s;
+    }
+    .img-wrapper:hover .card-img { transform: scale(1.03); }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.8);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--accent);
+    }
+
+    /* Images transparentes PNG (VIP & Ebooks) */
+    .card-png {
+      width: 100%;
+      height: 145px;
+      object-fit: contain;
+      background: transparent;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.75));
+      cursor: zoom-in;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 15px; }
+    .price { font-size: 1.45rem; font-weight: 800; color: var(--accent); margin-bottom: 15px; }
+    .gain-amount { font-size: 1.35rem; font-weight: 800; color: var(--green); margin-top: 6px; }
+    .coupon-code {
+      background: #000;
+      border: 1px dashed var(--accent);
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    /* SIMULATEUR DE GAINS INTERACTIF */
+    .simulator-card {
+      background: linear-gradient(135deg, #161618 0%, #1e1b0f 100%);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+    .sim-input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .sim-input-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: #000;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .sim-result-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* ZONE VIP VERROUILLÉE + CADENAS ANIMÉ */
+    .vip-vault {
+      background: var(--card);
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    @keyframes secousse-cadenas {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(8deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+    .cadena-anime {
+      animation: secousse-cadenas 2.5s ease-in-out infinite;
+      transform-origin: center;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .unlock-inline-form {
+      display: flex;
+      gap: 8px;
+      max-width: 380px;
+      margin: 18px auto 12px;
+      flex-wrap: wrap;
+    }
+    .unlock-inline-form input {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b0b0c;
+      color: #fff;
+      font-size: 0.95rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .unlock-inline-form input:focus { outline: none; border-color: var(--accent); }
+
+    /* Boutons */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-flooz { background: var(--flooz); color: #fff; }
+    .btn-green { background: var(--green); color: #000; }
+    .btn-whatsapp { background: var(--whatsapp); color: #000; }
+    .btn-reset {
+      display: inline-block;
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* MODALES (PAIEMENT & ZOOM IMAGE EN ENTIER) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 300;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+      animation: popIn 0.2s ease-out;
+      margin: auto;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .step-box {
+      background: #0b0b0c;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    input.tx-input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #161618;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    input.tx-input:focus { outline: none; border-color: var(--accent); }
+
+    /* VISIONNEUSE IMAGE PLEIN ÉCRAN */
+    #image-viewer img {
+      max-width: 95vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    /* Bouton WhatsApp Flottant */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #000;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-png-side { display: none; }
+      .hero-png-main { width: 200px; }
+      .stat-num { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <div class="logo">IZI<span>PRONOSTICS</span></div>
+    <nav>
+      <a href="#gratuit">Gratuit</a>
+      <a href="#espace-vip">Coupons VIP</a>
+      <a href="#gains">Gains ✅</a>
+      <a href="#pass">Tarifs</a>
+      <a href="#ebooks">E-books</a>
+    </nav>
+  </header>
+
+  <!-- BANNIÈRE AVEC PHOTOS TRANSPARENTES -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-png-group">
+        <!-- 👇 INSÈRE TON IMAGE PNG GAUCHE ICI -->
+        <img src="Nouveau dossier/Michael Olise - FootyRenders.png" alt="Visuel gauche" class="hero-png-side">
+        
+        <!-- 👇 INSÈRE TON IMAGE PNG CENTRALE ICI -->
+        <img src="Nouveau dossier/Kylian Mbappé - FootyRenders.png" alt="IZIPRONOSTICS Hero" class="hero-png-main">
+        
+        <!-- 👇 INSÈRE TON IMAGE PNG DROITE ICI -->
+        <img src="Nouveau dossier/Lamine Yamal - FootyRenders.png" alt="Visuel droite" class="hero-png-side">
+      </div>
+
+      <h1>Bienvenue sur <span>IZIPRONOSTICS</span></h1>
+      <p>Clique sur n'importe quel ticket pour le voir en entier, copie le code en 1 clic ou active ton accès VIP par TMoney & Flooz.</p>
+      <p> puis taper dedans</p>
+      <div class="hero-actions">
+        <a href="#pass" class="btn btn-primary" style="max-width: 240px;">Devenir VIP maintenant</a>
+        <button id="btn-install-pwa" class="btn btn-outline" style="max-width: 240px;" onclick="installerApplication()">📲 Installer l'Appli</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILAN & STATISTIQUES DE LA SEMAINE -->
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="stat-num">84 %</div>
+      <div class="stat-label">Réussite (7 jours)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">14 / 17</div>
+      <div class="stat-label">Tickets VIP Validés</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color: var(--green);">+685 000 FCFA</div>
+      <div class="stat-label">Gains Membres</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 : COUPONS GRATUITS -->
+  <section id="gratuit">
+    <h2 class="section-title">Coupons Gratuits du Jour</h2>
+    <div class="grid">
+      
+      <!-- Coupon Gratuit 1 -->
+      <div class="card">
+        <div>
+          <span class="badge badge-free">GRATUIT • DISPONIBLE ✅</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DU COUPON GRATUIT 1 ICI -->
+            <img src="https://placehold.co/400x500/161618/22c55e?text=CAPTURE+COUPON+1+(CLIQUE+POUR+AGRANDIR)" alt="Coupon 1" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Combiné Sécurisé (Cote 2.45)</h3>
+          <p>Analyse statistique du jour (Buts & Corners). Valable sur 1xBet / Melbet.</p>
+          <!-- 👇 INSÈRE LE CODE COUPON GRATUIT 1 ICI -->
+          <div class="coupon-code" id="code1">X8K9P</div>
+        </div>
+        <button class="btn btn-outline" onclick="copierCode('code1', this)">Copier le code</button>
+      </div>
+
+      <!-- Coupon Gratuit 2 -->
+      <div class="card">
+        <div>
+          <span class="badge badge-free">GRATUIT • GROSSE COTE 🔥</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DU COUPON GRATUIT 2 ICI -->
+            <img src="https://placehold.co/400x500/161618/22c55e?text=CAPTURE+COUPON+2+(CLIQUE+POUR+AGRANDIR)" alt="Coupon 2" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Ticket Fun / Grosse Cote (Cote 12.80)</h3>
+          <p>Sélection de matchs européens. À jouer avec une petite mise.</p>
+          <!-- 👇 INSÈRE LE CODE COUPON GRATUIT 2 ICI -->
+          <div class="coupon-code" id="code2">M4T7Z</div>
+        </div>
+        <button class="btn btn-outline" onclick="copierCode('code2', this)">Copier le code</button>
+      </div>
+
+    </div>
+
+    <!-- BANDEAU PARTAGE VIRAL WHATSAPP -->
+    <div class="share-banner">
+      <div>
+        <p><strong>🤝 Fais gagner tes amis !</strong></p>
+        <span>Partage les coupons gratuits du jour dans tes groupes WhatsApp.</span>
+      </div>
+      <button class="btn btn-whatsapp" style="width: auto; padding: 10px 18px;" onclick="partagerSiteWhatsApp()">
+        📤 Partager sur WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : ESPACE COUPONS VIP -->
+  <section id="espace-vip">
+    <div class="section-header">
+      <h2 class="section-title">Coupons VIP du Jour</h2>
+      <button id="btn-reset-vip" class="btn btn-reset" style="display: none;" onclick="reverrouillerVIP()">🔒 Reverrouiller (Test)</button>
+    </div>
+
+    <!-- BANDEAU URGENCE & COMPTE À REBOURS -->
+    <div class="urgency-banner">
+      <span>🔥 Places VIP restantes aujourd'hui : <strong>4 / 20</strong></span>
+      <span>⏳ Coup d'envoi dans : <span class="countdown-pill" id="vip-timer">02h 14m 59s</span></span>
+    </div>
+
+    <!-- Boîte de verrouillage avec cadenas vectoriel animé + entrée du Code Secret VIP -->
+    <div id="vip-locked-box" class="vip-vault">
+      <svg class="cadena-anime" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="rgba(250, 204, 21, 0.14)"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        <circle cx="12" cy="16" r="1.5" fill="#facc15"></circle>
+      </svg>
+      <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Coupons VIP Verrouillés</h3>
+      <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto;">
+        Déjà payé par <strong>TMoney ou Flooz</strong> ? Entre le <strong>Code Secret VIP</strong> reçu sur WhatsApp pour afficher les images et les codes des coupons.
+      </p>
+
+      <div class="unlock-inline-form">
+        <input type="text" id="input-vip-secret-inline" placeholder="Code Secret VIP">
+        <button class="btn btn-green" style="width: auto; padding: 12px 20px;" onclick="verifierCodeSecretVIP('input-vip-secret-inline')">Débloquer</button>
+      </div>
+
+      <p style="color: var(--muted); font-size: 0.82rem; margin-bottom: 12px;">Pas encore membre VIP ?</p>
+      <a href="#pass" class="btn btn-primary" style="max-width: 260px; margin: 0 auto;">
+        Choisir un Pass VIP
+      </a>
+    </div>
+
+    <!-- Contenu VIP débloqué après saisie du code AKIMBO2006 -->
+    <div id="vip-unlocked-content" class="grid" style="display: none;">
+      
+      <!-- Coupon VIP 1 -->
+      <div class="card highlight">
+        <div>
+          <span class="badge badge-vip">VIP SÛR • COTE 3.80 💎</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DU COUPON VIP 1 ICI -->
+            <img id="vip-img1" src="https://placehold.co/400x550/161618/facc15?text=IMAGE+COUPON+VIP+1+(CLIQUE+POUR+VOIR+EN+ENTIER)" alt="Image Coupon VIP 1" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Ticket VIP Principal</h3>
+          <p>Voici l'image complète du coupon VIP et son code à utiliser sur ton bookmaker.</p>
+          <!-- 👇 INSÈRE LE CODE COUPON VIP 1 ICI -->
+          <div class="coupon-code" id="vip-code1">VIP99X</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-outline" onclick="voirImageEntiere(document.getElementById('vip-img1').src)">🖼️ Voir l'image du coupon</button>
+          <button class="btn btn-primary" onclick="copierCode('vip-code1', this)">Copier le code VIP</button>
+        </div>
+      </div>
+
+      <!-- Coupon VIP 2 -->
+      <div class="card highlight">
+        <div>
+          <span class="badge badge-vip">VIP MONTANTE • PALIER 1 🚀</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DU COUPON VIP 2 / MONTANTE ICI -->
+            <img id="vip-img2" src="https://placehold.co/400x550/161618/facc15?text=IMAGE+COUPON+MONTANTE+(CLIQUE+POUR+VOIR+EN+ENTIER)" alt="Image Coupon Montante" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Montante Sécurisée (Cote 1.95)</h3>
+          <p>Image du coupon de montante et code de coupon prêts à être copiés.</p>
+          <!-- 👇 INSÈRE LE CODE COUPON VIP 2 / MONTANTE ICI -->
+          <div class="coupon-code" id="vip-code2">MNT42K</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-outline" onclick="voirImageEntiere(document.getElementById('vip-img2').src)">🖼️ Voir l'image du coupon</button>
+          <button class="btn btn-primary" onclick="copierCode('vip-code2', this)">Copier le code VIP</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SIMULATEUR DE GAINS VIP -->
+  <section id="simulateur">
+    <h2 class="section-title">Simulateur de Gains VIP 🧮</h2>
+    <div class="simulator-card">
+      <div class="sim-input-group">
+        <label for="sim-mise">Entre ta mise (en FCFA) :</label>
+        <input type="number" id="sim-mise" value="5000" min="500" step="500" oninput="calculerGainVIP()">
+        <p style="font-size: 0.8rem; color: var(--muted); margin-top: 8px;">
+          Calcul basé sur notre <strong>Ticket VIP Principal (Cote 3.80)</strong>.
+        </p>
+      </div>
+      <div class="sim-result-box">
+        <div style="font-size: 0.85rem; color: var(--muted);">Gain Total Estimé :</div>
+        <div id="sim-gain-total" style="font-size: 1.7rem; font-weight: 900; color: var(--green); margin: 4px 0;">19 000 FCFA</div>
+        <div id="sim-benefice" style="font-size: 0.85rem; color: var(--accent); font-weight: 700;">Bénéfice net : +14 000 FCFA ✅</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : GAINS & VICTOIRES (VIP & GRATUIT / MONTANTE) -->
+  <section id="gains">
+    <h2 class="section-title">Gains & Victoires ✅</h2>
+    <div class="grid">
+
+      <!-- Gain VIP -->
+      <div class="card win-highlight">
+        <div>
+          <span class="badge badge-vip">GAIN VIP • VALIDÉ ✅</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DE PREUVE DE GAIN VIP ICI -->
+            <img src="https://placehold.co/400x500/161618/facc15?text=PREUVE+GAIN+VIP+(CLIQUE+POUR+AGRANDIR)" alt="Preuve gain VIP" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Ticket VIP Gagné — Cote 3.80</h3>
+          <p>Validé avec succès pour les membres VIP. Clique sur l'image pour voir le ticket gagnant en entier.</p>
+        </div>
+        <!-- 👇 INSÈRE LE MONTANT GAGNÉ VIP ICI -->
+        <div class="gain-amount">Gain : +190 000 FCFA ✅</div>
+      </div>
+
+      <!-- Gain Gratuit / Montante -->
+      <div class="card win-highlight">
+        <div>
+          <span class="badge badge-free">GAIN GRATUIT / MONTANTE ✅</span>
+          <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
+            <!-- 👇 INSÈRE L'IMAGE DE PREUVE DE GAIN GRATUIT / MONTANTE ICI -->
+            <img src="https://placehold.co/400x500/161618/22c55e?text=PREUVE+GAIN+GRATUIT+(CLIQUE+POUR+AGRANDIR)" alt="Preuve gain gratuit" class="card-img">
+            <span class="zoom-hint">🔍 Voir en entier</span>
+          </div>
+          <h3>Combiné Sécurisé Gagné — Cote 2.45</h3>
+          <p>Coupon gratuit / montante passé sans stress. Preuve de gain visible en plein écran.</p>
+        </div>
+        <!-- 👇 INSÈRE LE MONTANT GAGNÉ GRATUIT / MONTANTE ICI -->
+        <div class="gain-amount">Gain : +49 000 FCFA ✅</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4 : ABONNEMENTS VIP (AVEC TICKET À L'UNITÉ) -->
+  <section id="pass">
+    <h2 class="section-title">Choisir un Pass VIP</h2>
+    <div class="grid">
+
+      <!-- TICKET VIP À L'UNITÉ -->
+      <div class="card">
+        <div>
+          <span class="badge badge-hot">OFFRE DÉCOUVERTE ⚡</span>
+          <!-- 👇 INSÈRE L'IMAGE PNG TICKET À L'UNITÉ ICI -->
+          <img src="https://placehold.co/250x155/transparent/facc15.png?text=PNG+TICKET+UNITE" alt="Ticket à l'unité" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>Ticket VIP à l'Unité</h3>
+          <p>Accès immédiat aux coupons VIP du jour pour tester notre fiabilité à petit prix.</p>
+          <div class="price">1 500 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('Ticket VIP à l\'Unité', 1500, 'vip')">Payer (TMoney / Flooz)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-vip">OBJECTIF PALIER</span>
+          <!-- 👇 INSÈRE L'IMAGE PNG PASS MONTANTE ICI -->
+          <img src="https://placehold.co/250x155/transparent/facc15.png?text=PNG+MONTANTE" alt="Montante" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>Pass Montante</h3>
+          <p>Suivi étape par étape pour faire grossir ton capital en toute sécurité.</p>
+          <div class="price">3 500 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('Pass Montante', 3500, 'vip')">Payer (TMoney / Flooz)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-vip">7 JOURS</span>
+          <!-- 👇 INSÈRE L'IMAGE PNG VIP SEMAINE ICI -->
+          <img src="https://placehold.co/250x155/transparent/facc15.png?text=PNG+VIP+SEMAINE" alt="VIP Semaine" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>VIP Semaine</h3>
+          <p>Accès complet à tous les coupons VIP et pronostics live pendant 7 jours.</p>
+          <div class="price">8 000 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('VIP Semaine', 8000, 'vip')">Payer (TMoney / Flooz)</button>
+      </div>
+
+      <div class="card highlight">
+        <div>
+          <span class="badge badge-vip">LE PLUS POPULAIRE • 30 JOURS</span>
+          <!-- 👇 INSÈRE L'IMAGE PNG VIP MOIS ICI -->
+          <img src="https://placehold.co/250x155/transparent/facc15.png?text=PNG+VIP+MOIS" alt="VIP Mois" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>VIP Mois</h3>
+          <p>Rentabilité maximale sur le mois avec gestion de bankroll et suivi direct.</p>
+          <div class="price">13 500 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('VIP Mois', 13500, 'vip')">Payer (TMoney / Flooz)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-vip">365 JOURS • ACCÈS TOTAL</span>
+          <!-- 👇 INSÈRE L'IMAGE PNG VIP ANNÉE ICI -->
+          <img src="https://placehold.co/250x155/transparent/facc15.png?text=PNG+VIP+ANNEE" alt="VIP Année" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>VIP Année</h3>
+          <p>Accès illimité toute l'année + tous les e-books offerts gratuitement.</p>
+          <div class="price">80 000 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('VIP Année', 80000, 'vip')">Payer (TMoney / Flooz)</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5 : E-BOOKS & CHEAT CODES -->
+  <section id="ebooks">
+    <h2 class="section-title">E-books & Cheat Codes</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div>
+          <!-- 👇 INSÈRE L'IMAGE PNG E-BOOK 1 ICI -->
+          <img src="/home/kali/Téléchargements/ebook.jpeg" alt="Ebook 1" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>Guide Failles & Statistiques Foot</h3>
+          <p>Les méthodes exactes pour repérer les matchs à buts, corners et cartons.</p>
+          <div class="price">7 500 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('E-book Guide Failles Foot', 7500, 'ebook')">Acheter (TMoney / Flooz)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <!-- 👇 INSÈRE L'IMAGE PNG E-BOOK 2 ICI -->
+          <img src="/home/kali/Téléchargements/business rentable à développer en Afrique en 2024.jpeg" alt="Ebook 2" class="card-png" onclick="voirImageEntiere(this.src)">
+          <h3>Cheat Codes & Gestion de Mise</h3>
+          <p>Comment éviter les pièges des bookmakers et sécuriser ses gains.</p>
+          <div class="price">10 000 FCFA</div>
+        </div>
+        <button class="btn btn-primary" onclick="ouvrirPaiement('E-book Cheat Codes', 10000, 'ebook')">Acheter (TMoney / Flooz)</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODALE DE PAIEMENT TMONEY / FLOOZ + CONFIRMATION WHATSAPP + CODE SECRET VIP -->
+  <div class="modal-overlay" id="modalPaiement">
+    <div class="modal-box">
+      <button class="close-modal" onclick="fermerPaiement()">&times;</button>
+      <h3 id="modal-titre" style="font-size: 1.25rem; margin-bottom: 4px;">VIP Semaine</h3>
+      <div id="modal-prix" style="color: var(--accent); font-size: 1.4rem; font-weight: 800; margin-bottom: 12px;">10 000 FCFA</div>
+
+      <!-- ÉTAPE 1 : USSD -->
+      <div class="step-box">
+        <div class="step-title">Étape 1 : Paiement Mobile (TMoney ou Flooz)</div>
+        <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;">
+          Clique sur ton réseau : le code USSD s'ouvre avec le montant exact.
+        </p>
+        <a id="lien-tmoney" href="#" class="btn btn-primary" style="margin-bottom: 8px;">📲 Payer par TMoney</a>
+        <a id="lien-flooz" href="#" class="btn btn-flooz">📲 Payer par Flooz</a>
+      </div>
+
+      <!-- ÉTAPE 2 : PREUVE SUR WHATSAPP -->
+      <div class="step-box">
+        <div class="step-title">Étape 2 : Envoie ton ID SMS sur WhatsApp</div>
+        <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;">
+          Colle l'ID de transaction reçu par SMS pour recevoir immédiatement ton accès.
+        </p>
+        <input type="text" id="input-tx" class="tx-input" placeholder="Ex: 261210.2245.A9821">
+        <button class="btn btn-whatsapp" onclick="envoyerPreuveWhatsApp()">💬 Envoyer la preuve sur WhatsApp</button>
+      </div>
+
+      <!-- ÉTAPE 3 : CODE SECRET VIP REÇU -->
+      <div class="step-box" id="step-code-vip-box" style="margin-bottom: 0;">
+        <div class="step-title">Étape 3 : Entre ton Code Secret VIP</div>
+        <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;">
+          Saisis le code reçu après validation de ton transfert :
+        </p>
+        <input type="text" id="input-vip-secret-modal" class="tx-input" placeholder="Code Secret VIP" style="text-transform: uppercase;">
+        <button class="btn btn-green" onclick="verifierCodeSecretVIP('input-vip-secret-modal')">🔓 Débloquer les coupons VIP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE ZOOM IMAGE EN ENTIER (PLEIN ÉCRAN) -->
+  <div class="modal-overlay" id="image-viewer" onclick="fermerImageEntiere()">
+    <button class="close-modal" onclick="fermerImageEntiere()">&times;</button>
+    <img id="full-image-src" src="" alt="Aperçu complet">
+  </div>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <p>Contact & Support : <strong id="display-phone">+228 90 00 00 00</strong></p>
+    <p style="margin-top: 8px;">© 2026 IZIPRONOSTICS. Jouez de manière responsable.</p>
+  </footer>
+
+  <!-- BOUTON WHATSAPP FLOTTANT -->
+  <a href="#" onclick="ouvrirWhatsAppDirect()" class="wa-float">💬 WhatsApp Direct</a>
+
+  <!-- CONFIGURATION & LOGIQUE -->
+  <script>
+    // =========================================================
+    // 1. CONFIGURATION DE TES NUMÉROS & CODE SECRET VIP
+    // =========================================================
+    const NUMERO_WHATSAPP = "22890000000";      // Ton numéro WhatsApp avec 228 (sans le +)
+    const NUMERO_AFFICHE  = "+228 90 00 00 00"; // Affiché en bas de page
+    const NUMERO_TMONEY   = "90000000";         // Ton numéro TMoney à 8 chiffres
+    const NUMERO_FLOOZ    = "96000000";         // Ton numéro Flooz à 8 chiffres
+
+    // 👇 TON MOT DE PASSE SECRET VIP ACTUEL
+    const CODE_SECRET_VIP = "AKIMBO2006";
+
+    // 👇 COTE UTILISÉE DANS LE SIMULATEUR DE GAINS
+    const COTE_SIMULATEUR = 3.80;
+
+    // =========================================================
+    // 2. GÉNÉRATION AUTOMATIQUE DU MANIFESTE PWA (APP MOBILE)
+    // =========================================================
+    (function initialiserPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0b0b0c"/><rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#facc15" stroke-width="20"/><text x="256" y="295" font-family="Arial,sans-serif" font-weight="900" font-size="185" fill="#facc15" text-anchor="middle">IZI</text></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+      const manifest = {
+        name: "IZIPRONOSTICS",
+        short_name: "IZIPRONO",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b0b0c",
+        theme_color: "#0b0b0c",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(blob);
+      document.head.appendChild(manifestLink);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function installerApplication() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        alert("📲 Pour installer l'application IZIPRONOSTICS sur ton téléphone :\n\n• Sur Android (Chrome) : appuie sur les 3 points en haut à droite ➔ « Ajouter à l'écran d'accueil ».\n• Sur iPhone (Safari) : appuie sur le bouton Partager (carré avec flèche) ➔ « Sur l'écran d'accueil ».");
+      }
+    }
+
+    // =========================================================
+    // 3. PARTAGE VIRAL WHATSAPP
+    // =========================================================
+    function partagerSiteWhatsApp() {
+      const lienSite = window.location.href;
+      const message = encodeURIComponent(
+        `🔥 *IZIPRONOSTICS — Coupons Gratuits & VIP du Jour !*\n\n` +
+        `Viens récupérer les coupons gratuits du jour (Cote 2.45 & Cote 12.80) et voir les preuves de gains ici 👇\n` +
+        `${lienSite}`
+      );
+      window.open(`https://wa.me/?text=${message}`, "_blank");
+    }
+
+    // =========================================================
+    // 4. LOGIQUE DU SITE
+    // =========================================================
+    document.getElementById("display-phone").textContent = NUMERO_AFFICHE;
+
+    let offreSelectionnee = "";
+    let montantSelectionne = 0;
+    let typeAchat = "vip";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const codeSauvegarde = localStorage.getItem("iziprono_vip_code");
+      if (codeSauvegarde === CODE_SECRET_VIP.toUpperCase()) {
+        activerAffichageVIP(false);
+      } else {
+        localStorage.removeItem("iziprono_vip_code");
+      }
+      lancerCompteARebours();
+    });
+
+    function lancerCompteARebours() {
+      let secondesRestantes = 2 * 3600 + 14 * 60 + 59;
+      const timerEl = document.getElementById("vip-timer");
+      setInterval(() => {
+        if (secondesRestantes <= 0) secondesRestantes = 2 * 3600;
+        secondesRestantes--;
+        const h = String(Math.floor(secondesRestantes / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secondesRestantes % 3600) / 60)).padStart(2, '0');
+        const s = String(secondesRestantes % 60).padStart(2, '0');
+        timerEl.textContent = `${h}h ${m}m ${s}s`;
+      }, 1000);
+    }
+
+    function calculerGainVIP() {
+      const mise = parseFloat(document.getElementById("sim-mise").value) || 0;
+      const gainTotal = Math.round(mise * COTE_SIMULATEUR);
+      const benefice = Math.max(0, gainTotal - mise);
+
+      document.getElementById("sim-gain-total").textContent = gainTotal.toLocaleString('fr-FR') + " FCFA";
+      document.getElementById("sim-benefice").textContent = `Bénéfice net : +${benefice.toLocaleString('fr-FR')} FCFA ✅`;
+    }
+
+    function activerAffichageVIP(faireDefiler = true) {
+      document.getElementById("vip-locked-box").style.display = "none";
+      document.getElementById("vip-unlocked-content").style.display = "grid";
+      document.getElementById("btn-reset-vip").style.display = "inline-block";
+      
+      localStorage.setItem("iziprono_vip_code", CODE_SECRET_VIP.toUpperCase());
+
+      if (faireDefiler) {
+        document.getElementById("espace-vip").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function reverrouillerVIP() {
+      localStorage.removeItem("iziprono_vip_code");
+      document.getElementById("vip-unlocked-content").style.display = "none";
+      document.getElementById("btn-reset-vip").style.display = "none";
+      document.getElementById("vip-locked-box").style.display = "block";
+    }
+
+    function verifierCodeSecretVIP(inputId) {
+      const saisie = document.getElementById(inputId).value.trim().toUpperCase();
+
+      if (!saisie) {
+        alert("Entre le Code Secret VIP que tu as reçu sur WhatsApp.");
+        return;
+      }
+
+      if (saisie === CODE_SECRET_VIP.toUpperCase()) {
+        document.getElementById(inputId).value = "";
+        fermerPaiement();
+        activerAffichageVIP(true);
+        alert("🎉 Code valide ! Les images des coupons VIP et leurs codes sont maintenant débloqués.");
+      } else {
+        alert("❌ Code Secret VIP incorrect ou expiré. Vérifie ton message WhatsApp ou contacte le support.");
+      }
+    }
+
+    function ouvrirPaiement(nomOffre, montant, type) {
+      offreSelectionnee = nomOffre;
+      montantSelectionne = montant;
+      typeAchat = type;
+
+      document.getElementById("modal-titre").textContent = nomOffre;
+      document.getElementById("modal-prix").textContent = montant.toLocaleString('fr-FR') + " FCFA";
+      document.getElementById("input-tx").value = "";
+      document.getElementById("input-vip-secret-modal").value = "";
+
+      document.getElementById("step-code-vip-box").style.display = (type === "vip") ? "block" : "none";
+
+      document.getElementById("lien-tmoney").href = `tel:*145*1*${NUMERO_TMONEY}*${montant}%23`;
+      document.getElementById("lien-flooz").href  = `tel:*155*1*1*${NUMERO_FLOOZ}*${montant}%23`;
+
+      document.getElementById("modalPaiement").style.display = "flex";
+    }
+
+    function fermerPaiement() {
+      document.getElementById("modalPaiement").style.display = "none";
+    }
+
+    function envoyerPreuveWhatsApp() {
+      const txId = document.getElementById("input-tx").value.trim();
+
+      if (txId.length < 6) {
+        alert("Copie d'abord l'ID de transaction reçu par SMS TMoney ou Flooz.");
+        return;
+      }
+
+      const demande = (typeAchat === "vip")
+        ? "Merci de vérifier le transfert et de m'envoyer mon Code Secret VIP !"
+        : "Merci de vérifier le transfert et de m'envoyer mon fichier E-book PDF !";
+
+      const texte = encodeURIComponent(
+        `✅ PAIEMENT IZIPRONOSTICS\n` +
+        `Offre : ${offreSelectionnee}\n` +
+        `Montant : ${montantSelectionne.toLocaleString('fr-FR')} FCFA\n` +
+        `ID Transaction SMS : ${txId}\n\n` +
+        `${demande}`
+      );
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${texte}`, "_blank");
+    }
+
+    function voirImageEntiere(urlImage) {
+      document.getElementById("full-image-src").src = urlImage;
+      document.getElementById("image-viewer").style.display = "flex";
+    }
+    function fermerImageEntiere() {
+      document.getElementById("image-viewer").style.display = "none";
+    }
+
+    function ouvrirWhatsAppDirect() {
+      const texte = encodeURIComponent("Bonjour IZIPRONOSTICS ! J'ai une question sur vos pronostics / VIP.");
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${texte}`, "_blank");
+    }
+
+    function copierCode(elementId, bouton) {
+      const code = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(code);
+      const original = bouton.textContent;
+      bouton.textContent = "Code copié ! ✅";
+      setTimeout(() => { bouton.textContent = original; }, 2000);
+    }
+  </script>
+
+</body>
+</html>
