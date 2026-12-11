@@ -903,7 +903,7 @@
 
   <!-- PIED DE PAGE -->
   <footer>
-    <p>Contact & Support : <strong id="display-phone">+228 90 00 00 00</strong></p>
+    <p>Contact & Support : <strong id="display-phone">+228 90 30 00 91</strong></p>
     <p style="margin-top: 8px;">© 2026 IZIPRONOSTICS. Jouez de manière responsable.</p>
   </footer>
 
@@ -915,9 +915,9 @@
     // =========================================================
     // 1. CONFIGURATION DE TES NUMÉROS & CODE SECRET VIP
     // =========================================================
-    const NUMERO_WHATSAPP = "22890000000";      // Ton numéro WhatsApp avec 228 (sans le +)
-    const NUMERO_AFFICHE  = "+228 90 00 00 00"; // Affiché en bas de page
-    const NUMERO_TMONEY   = "90000000";         // Ton numéro TMoney à 8 chiffres
+    const NUMERO_WHATSAPP = "22890300091";      // Ton numéro WhatsApp avec 228 (sans le +)
+    const NUMERO_AFFICHE  = "+228 90 30 00 91"; // Affiché en bas de page
+    const NUMERO_TMONEY   = "90300091";         // Ton numéro TMoney à 8 chiffres
     const NUMERO_FLOOZ    = "96000000";         // Ton numéro Flooz à 8 chiffres
 
     // 👇 TON MOT DE PASSE SECRET VIP ACTUEL
@@ -1068,7 +1068,7 @@
 
       document.getElementById("step-code-vip-box").style.display = (type === "vip") ? "block" : "none";
 
-      document.getElementById("lien-tmoney").href = `tel:*145*1*${NUMERO_TMONEY}*${montant}%23`;
+      document.getElementById("lien-tmoney").href = `tel:*145*1*${montant}*${NUMERO_TMONEY}%23`;
       document.getElementById("lien-flooz").href  = `tel:*155*1*1*${NUMERO_FLOOZ}*${montant}%23`;
 
       document.getElementById("modalPaiement").style.display = "flex";
