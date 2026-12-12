@@ -656,7 +656,7 @@
     <div id="vip-unlocked-content" class="grid" style="display: none;">
       
       <!-- Coupon VIP 1 -->
-      <div class="card highlight">
+      <div id="card-vip-principal" class="card highlight">
         <div>
           <span class="badge badge-vip">VIP SÛR • COTE 3.80 💎</span>
           <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
@@ -676,7 +676,7 @@
       </div>
 
       <!-- Coupon VIP 2 -->
-      <div class="card highlight">
+      <div id="card-vip-montante" class="card highlight">
         <div>
           <span class="badge badge-vip">VIP MONTANTE • PALIER 1 🚀</span>
           <div class="img-wrapper" onclick="voirImageEntiere(this.querySelector('img').src)">
@@ -922,10 +922,10 @@
 
     // 👇 TON MOT DE PASSE SECRET VIP ACTUEL
     const CODES_VIP_FORMULES = {
-      "AKIMBO01":   { nom: "VIP Unique",  jours: 1  },
-      "AKIMBO909":  { nom: "Montante",    jours: 5  },
-      "AKIMBO04":   { nom: "VIP Semaine", jours: 7  },
-      "AKIMBO2006": { nom: "VIP Mois",    jours: 30 }
+      "AKIMBO01":   { nom: "VIP Unique",  jours: 1,  cartes: ["card-vip-principal"] },
+      "AKIMBO909":  { nom: "Montante",    jours: 5,  cartes: ["card-vip-montante"] },
+      "AKIMBO04":   { nom: "VIP Semaine", jours: 7,  cartes: ["card-vip-principal", "card-vip-montante"] },
+      "AKIMBO2006": { nom: "VIP Mois",    jours: 30, cartes: ["card-vip-principal", "card-vip-montante"] }
     };
 
     // 👇 COTE UTILISÉE DANS LE SIMULATEUR DE GAINS
@@ -1068,6 +1068,16 @@
     }
 
     function activerAffichageVIP(faireDefiler = true) {
+      const session = verifierSessionVIP();
+      const cartesAutorisees = (session && CODES_VIP_FORMULES[session.code])
+        ? CODES_VIP_FORMULES[session.code].cartes
+        : [];
+
+      ["card-vip-principal", "card-vip-montante"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = cartesAutorisees.includes(id) ? "flex" : "none";
+      });
+
       document.getElementById("vip-locked-box").style.display = "none";
       document.getElementById("vip-unlocked-content").style.display = "grid";
       document.getElementById("btn-reset-vip").style.display = "inline-block";
