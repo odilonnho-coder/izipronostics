@@ -921,7 +921,12 @@
     const NUMERO_FLOOZ    = "96000000";         // Ton numéro Flooz à 8 chiffres
 
     // 👇 TON MOT DE PASSE SECRET VIP ACTUEL
-    const CODE_SECRET_VIP = "AKIMBO2006";
+    const CODES_VIP_FORMULES = {
+      "AKIMBO01":   { nom: "VIP Unique",  jours: 1  },
+      "AKIMBO909":  { nom: "Montante",    jours: 5  },
+      "AKIMBO04":   { nom: "VIP Semaine", jours: 7  },
+      "AKIMBO2006": { nom: "VIP Mois",    jours: 30 }
+    };
 
     // 👇 COTE UTILISÉE DANS LE SIMULATEUR DE GAINS
     const COTE_SIMULATEUR = 3.80;
@@ -931,7 +936,7 @@
     // =========================================================
     (function initialiserPWA() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0b0b0c"/><rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#facc15" stroke-width="20"/><text x="256" y="295" font-family="Arial,sans-serif" font-weight="900" font-size="185" fill="#facc15" text-anchor="middle">IZI</text></svg>`;
-      const iconUrl = "data:images/svg+xml;base64," + btoa(svgIcon);
+      const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
 
       const manifest = {
         name: "IZIPRONOSTICS",
@@ -987,12 +992,55 @@
     let montantSelectionne = 0;
     let typeAchat = "vip";
 
+    let intervalleExpirationVIP = null;
+
+    function formaterTempsRestant(msRestants) {
+      const totalMinutes = Math.max(0, Math.floor(msRestants / 60000));
+      const jours = Math.floor(totalMinutes / (60 * 24));
+      const heures = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const minutes = totalMinutes % 60;
+      if (jours > 0) return `${jours}j ${heures}h`;
+      if (heures > 0) return `${heures}h ${minutes}m`;
+      return `${minutes}m`;
+    }
+
+    function verifierSessionVIP() {
+      const brut = localStorage.getItem("iziprono_vip_session");
+      if (!brut) return null;
+      try {
+        const session = JSON.parse(brut);
+        const formule = CODES_VIP_FORMULES[session.code];
+        if (!formule || Date.now() >= session.expireAt) {
+          localStorage.removeItem("iziprono_vip_session");
+          return null;
+        }
+        return { ...session, nom: formule.nom };
+      } catch (e) {
+        localStorage.removeItem("iziprono_vip_session");
+        return null;
+      }
+    }
+
+    function mettreAJourBadgeExpiration() {
+      const session = verifierSessionVIP();
+      const btnReset = document.getElementById("btn-reset-vip");
+      if (!session) {
+        reverrouillerVIP(true);
+        return;
+      }
+      if (btnReset) {
+        const reste = formaterTempsRestant(session.expireAt - Date.now());
+        btnReset.textContent = `🔒 Verrouiller (${session.nom} • ${reste} restants)`;
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
-      const codeSauvegarde = localStorage.getItem("iziprono_vip_code");
-      if (codeSauvegarde === CODE_SECRET_VIP.toUpperCase()) {
+      localStorage.removeItem("iziprono_vip_code"); // nettoyage ancien systeme
+      const session = verifierSessionVIP();
+      if (session) {
         activerAffichageVIP(false);
       } else {
-        localStorage.removeItem("iziprono_vip_code");
+        reverrouillerVIP(false);
       }
       lancerCompteARebours();
     });
@@ -1006,7 +1054,7 @@
         const h = String(Math.floor(secondesRestantes / 3600)).padStart(2, '0');
         const m = String(Math.floor((secondesRestantes % 3600) / 60)).padStart(2, '0');
         const s = String(secondesRestantes % 60).padStart(2, '0');
-        timerEl.textContent = `${h}h ${m}m ${s}s`;
+        if (timerEl) timerEl.textContent = `${h}h ${m}m ${s}s`;
       }, 1000);
     }
 
@@ -1023,19 +1071,30 @@
       document.getElementById("vip-locked-box").style.display = "none";
       document.getElementById("vip-unlocked-content").style.display = "grid";
       document.getElementById("btn-reset-vip").style.display = "inline-block";
-      
-      localStorage.setItem("iziprono_vip_code", CODE_SECRET_VIP.toUpperCase());
+
+      mettreAJourBadgeExpiration();
+      if (intervalleExpirationVIP) clearInterval(intervalleExpirationVIP);
+      intervalleExpirationVIP = setInterval(mettreAJourBadgeExpiration, 30000);
 
       if (faireDefiler) {
         document.getElementById("espace-vip").scrollIntoView({ behavior: "smooth" });
       }
     }
 
-    function reverrouillerVIP() {
+    function reverrouillerVIP(alerterExpiration = false) {
+      if (intervalleExpirationVIP) {
+        clearInterval(intervalleExpirationVIP);
+        intervalleExpirationVIP = null;
+      }
+      localStorage.removeItem("iziprono_vip_session");
       localStorage.removeItem("iziprono_vip_code");
       document.getElementById("vip-unlocked-content").style.display = "none";
       document.getElementById("btn-reset-vip").style.display = "none";
       document.getElementById("vip-locked-box").style.display = "block";
+
+      if (alerterExpiration) {
+        alert("⏰ Ton pass VIP a expiré ! Renouvelle ton abonnement via TMoney ou Flooz pour recevoir un nouveau code.");
+      }
     }
 
     function verifierCodeSecretVIP(inputId) {
@@ -1046,11 +1105,18 @@
         return;
       }
 
-      if (saisie === CODE_SECRET_VIP.toUpperCase()) {
+      const formule = CODES_VIP_FORMULES[saisie];
+      if (formule) {
+        const expireAt = Date.now() + (formule.jours * 24 * 60 * 60 * 1000);
+        localStorage.setItem("iziprono_vip_session", JSON.stringify({
+          code: saisie,
+          expireAt: expireAt
+        }));
+
         document.getElementById(inputId).value = "";
         fermerPaiement();
         activerAffichageVIP(true);
-        alert("🎉 Code valide ! Les images des coupons VIP et leurs codes sont maintenant débloqués.");
+        alert(`🎉 Pass ${formule.nom} activé pour ${formule.jours} jour(s) ! Les coupons VIP sont débloqués.`);
       } else {
         alert("❌ Code Secret VIP incorrect ou expiré. Vérifie ton message WhatsApp ou contacte le support.");
       }
